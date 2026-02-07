@@ -1,0 +1,194 @@
+[
+  {
+    "id": "CSA-TAS40-001",
+    "name": "TAS40 Steering Gear",
+    "category": "Steering Gears",
+    "brand": "TAS",
+    "description": "Remanufactured TAS40 power steering gear for Kenworth, Peterbilt",
+    "applications": ["Kenworth T600", "Kenworth T800", "Peterbilt 379"]
+  },
+  {
+    "id": "CSA-TAS55-002",
+    "name": "TAS55 Steering Gear",
+    "category": "Steering Gears",
+    "brand": "TAS",
+    "description": "Remanufactured TAS55 power steering gear for heavy duty applications",
+    "applications": ["Kenworth W900", "Peterbilt 389"]
+  },
+  {
+    "id": "CSA-TAS65-003",
+    "name": "TAS65 Steering Gear",
+    "category": "Steering Gears",
+    "brand": "TAS",
+    "description": "Remanufactured TAS65 power steering gear",
+    "applications": ["Kenworth T680", "Peterbilt 579"]
+  },
+  {
+    "id": "CSA-SHP292-004",
+    "name": "Sheppard M292 Steering Gear",
+    "category": "Steering Gears",
+    "brand": "Sheppard",
+    "description": "Remanufactured Sheppard M292 steering gear for Mack trucks",
+    "applications": ["Mack CH", "Mack CL", "Mack Vision"]
+  },
+  {
+    "id": "CSA-SHP392-005",
+    "name": "Sheppard M392 Steering Gear",
+    "category": "Steering Gears",
+    "brand": "Sheppard",
+    "description": "Remanufactured Sheppard M392 steering gear",
+    "applications": ["Mack Granite", "Mack Pinnacle"]
+  },
+  {
+    "id": "CSA-ZF8098-006",
+    "name": "ZF Servocom 8098 Steering Gear",
+    "category": "Steering Gears",
+    "brand": "ZF",
+    "description": "Genuine ZF Servocom 8098 steering gear for Volvo, Mack",
+    "applications": ["Volvo VNL", "Volvo VHD", "Mack Anthem"]
+  },
+  {
+    "id": "CSA-PUMP-VP01",
+    "name": "Vane Pump Assembly",
+    "category": "Steering Pumps",
+    "brand": "ZF TRW",
+    "description": "New ZF TRW vane type power steering pump",
+    "applications": ["Kenworth", "Peterbilt", "Western Star"]
+  },
+  {
+    "id": "CSA-PUMP-GP02",
+    "name": "Gear Pump Assembly",
+    "category": "Steering Pumps",
+    "brand": "ZF TRW",
+    "description": "New gear type power steering pump for heavy duty trucks",
+    "applications": ["Freightliner", "Western Star"]
+  },
+  {
+    "id": "CSA-PUMP-TP03",
+    "name": "Tandem Pump Assembly",
+    "category": "Steering Pumps",
+    "brand": "ZF TRW",
+    "description": "Tandem power steering pump for dual circuit systems",
+    "applications": ["Volvo", "Mack"]
+  },
+  {
+    "id": "CSA-TRE-001",
+    "name": "Tie Rod End - LH",
+    "category": "Steering Linkage",
+    "brand": "TRW",
+    "description": "Genuine TRW tie rod end, left hand thread",
+    "applications": ["Kenworth", "Peterbilt", "Freightliner"]
+  },
+  {
+    "id": "CSA-TRE-002",
+    "name": "Tie Rod End - RH",
+    "category": "Steering Linkage",
+    "brand": "TRW",
+    "description": "Genuine TRW tie rod end, right hand thread",
+    "applications": ["Kenworth", "Peterbilt", "Freightliner"]
+  },
+  {
+    "id": "CSA-DLE-001",
+    "name": "Drag Link End",
+    "category": "Steering Linkage",
+    "brand": "TRW",
+    "description": "Genuine TRW drag link end",
+    "applications": ["Kenworth", "Peterbilt", "Western Star"]
+  },
+  {
+    "id": "CSA-DL-001",
+    "name": "Complete Drag Link Assembly",
+    "category": "Steering Linkage",
+    "brand": "TRW",
+    "description": "Complete drag link assembly with ends",
+    "applications": ["Kenworth T680", "Peterbilt 579"]
+  },
+  {
+    "id": "CSA-PA-001",
+    "name": "Pitman Arm - Splined",
+    "category": "Steering Linkage",
+    "brand": "CSA",
+    "description": "Heavy duty pitman arm, splined connection",
+    "applications": ["Various trucks"]
+  },
+  {
+    "id": "CSA-VSR-001",
+    "name": "V-Stay Rod Assembly",
+    "category": "Steering Linkage",
+    "brand": "CSA",
+    "description": "Complete V-stay rod with bushings",
+    "applications": ["Kenworth", "Peterbilt"]
+  },
+  {
+    "id": "CSA-SS-001",
+    "name": "Slipshaft Assembly",
+    "category": "Steering Components",
+    "brand": "CSA",
+    "description": "Steering column slipshaft with u-joints",
+    "applications": ["Various trucks"]
+  },
+  {
+    "id": "CSA-SK-TAS40",
+    "name": "Seal Kit - TAS40",
+    "category": "Steering Components",
+    "brand": "TRW",
+    "description": "Complete seal kit for TAS40 steering gear rebuild",
+    "applications": ["TAS40 Steering Gears"]
+  },
+  {
+    "id": "CSA-SK-TAS55",
+    "name": "Seal Kit - TAS55",
+    "category": "Steering Components",
+    "brand": "TRW",
+    "description": "Complete seal kit for TAS55 steering gear rebuild",
+    "applications": ["TAS55 Steering Gears"]
+  },
+  {
+    "id": "CSA-SK-SHP292",
+    "name": "Seal Kit - Sheppard M292",
+    "category": "Steering Components",
+    "brand": "Sheppard",
+    "description": "Complete seal kit for Sheppard M292 rebuild",
+    "applications": ["Sheppard M292 Steering Gears"]
+  },
+  {
+    "id": "CSA-MB-001",
+    "name": "Mitre Box Assembly",
+    "category": "Steering Components",
+    "brand": "CSA",
+    "description": "Steering column mitre box with bearings",
+    "applications": ["Various trucks"]
+  },
+  {
+    "id": "CSA-UJ-001",
+    "name": "Universal Joint",
+    "category": "Steering Components",
+    "brand": "CSA",
+    "description": "Steering column universal joint",
+    "applications": ["Various trucks"]
+  },
+  {
+    "id": "CSA-SW-001",
+    "name": "Steering Wheel - 18in Black",
+    "category": "Steering Wheels",
+    "brand": "Steering Creations",
+    "description": "18 inch black leather steering wheel",
+    "applications": ["Kenworth", "Peterbilt", "Freightliner"]
+  },
+  {
+    "id": "CSA-SW-002",
+    "name": "Steering Wheel - 18in Wood",
+    "category": "Steering Wheels",
+    "brand": "Steering Creations",
+    "description": "18 inch wood grain steering wheel",
+    "applications": ["Kenworth", "Peterbilt", "Freightliner"]
+  },
+  {
+    "id": "CSA-SW-003",
+    "name": "Steering Wheel - OEM Replacement",
+    "category": "Steering Wheels",
+    "brand": "OEM",
+    "description": "OEM replacement steering wheel",
+    "applications": ["Various trucks"]
+  }
+]

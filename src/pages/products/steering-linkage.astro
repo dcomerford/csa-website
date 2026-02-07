@@ -1,0 +1,91 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+
+<Layout title="Steering Linkage" description="Complete range of steering linkage components including tie rod ends, drag links, and pitman arms.">
+  <PageHeader
+    title="Steering Linkage"
+    subtitle="Tie rod ends, drag links, pitman arms, and complete linkage assemblies"
+    breadcrumb={[
+      { name: 'Products', href: '/products' },
+      { name: 'Steering Linkage', href: '/products/steering-linkage' }
+    ]}
+  />
+
+  <section class="py-20">
+    <div class="container mx-auto px-4">
+      <div class="grid lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-2">
+          <p class="text-xl text-gray-600 mb-8">
+            CSA stocks an extensive range of steering linkage components for commercial trucks and buses, including genuine TRW parts and quality aftermarket alternatives.
+          </p>
+
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Product Range</h2>
+          <div class="grid sm:grid-cols-2 gap-4 mb-8">
+            {[
+              'Tie Rod Ends',
+              'Drag Link Ends',
+              'Genuine TRW Draglinks',
+              'V-Stay Rods',
+              'Pitman Arms',
+              'Tie Rod Boots',
+              'Complete Assemblies',
+              'Adjusting Tubes'
+            ].map((item) => (
+              <div class="flex items-center gap-3 bg-gray-50 p-4 rounded-lg">
+                <svg class="w-5 h-5 text-csa-red flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span class="font-medium text-gray-700">{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Why Choose Us</h2>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-csa-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Genuine TRW linkage components</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-csa-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Parts for all major truck brands</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-csa-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Technical support available</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-csa-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Fast nationwide delivery</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-1">
+          <div class="bg-gray-50 rounded-xl p-8 sticky top-32">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Need Help?</h3>
+            <p class="text-gray-600 mb-6">
+              Contact us for part identification and pricing.
+            </p>
+            <a href="/contact" class="block w-full text-center bg-csa-red text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors mb-4">
+              Get a Quote
+            </a>
+            <a href="tel:1300270370" class="block w-full text-center bg-csa-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors">
+              1300 270 370
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

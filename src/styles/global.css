@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-csa-blue: #1e3a5f;
+  --color-csa-red: #c41e3a;
+  --color-csa-gray: #4a5568;
+  --color-csa-light: #f7fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

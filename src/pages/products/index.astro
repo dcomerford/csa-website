@@ -1,0 +1,105 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProductImageCard from '../../components/ProductImageCard.astro';
+
+const products = [
+  {
+    title: 'Power Steering Gears',
+    description: 'Complete range of remanufactured and new steering gears for trucks and buses. Including TAS, Sheppard, and ZF models.',
+    href: '/products/steering-gears',
+    image: '/images/products/steering-gears.jpg',
+  },
+  {
+    title: 'Power Steering Pumps',
+    description: 'High-quality steering pumps and components for all major brands. Vane pumps, gear pumps, and tandem pumps available.',
+    href: '/products/steering-pumps',
+    image: '/images/products/steering-pumps.jpg',
+  },
+  {
+    title: 'Steering Linkage',
+    description: 'Tie rod ends, drag links, pitman arms, V-stay rods, and complete linkage assemblies for commercial vehicles.',
+    href: '/products/steering-linkage',
+    image: '/images/products/steering-linkage.jpg',
+  },
+  {
+    title: 'Steering Components',
+    description: 'Slipshafts, seal kits, mitre boxes, u-joints, and essential steering components for repairs and rebuilds.',
+    href: '/products/steering-components',
+    image: '/images/products/steering-components.jpg',
+  },
+  {
+    title: 'Steering Wheels',
+    description: 'Premium aftermarket and OEM steering wheels for commercial trucks and buses.',
+    href: '/products/steering-wheels',
+    image: '/images/products/steering-wheels.jpg',
+  },
+];
+---
+
+<Layout title="Products" description="Browse our complete range of truck and bus steering products including gears, pumps, linkage, and components.">
+  <PageHeader
+    title="Our Products"
+    subtitle="Complete steering solutions for commercial trucks and buses"
+    breadcrumb={[{ name: 'Products', href: '/products' }]}
+  />
+
+  <!-- Products Grid -->
+  <section class="py-20">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {products.map((product) => (
+          <ProductImageCard {...product} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Parts Search CTA -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="bg-white rounded-2xl p-12 shadow-sm text-center max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">
+          Looking for a Specific Part?
+        </h2>
+        <p class="text-gray-600 mb-8">
+          Use our parts search to find the exact component you need, or contact our team for expert assistance.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="/parts-search"
+            class="inline-flex items-center justify-center gap-2 bg-csa-blue text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-colors"
+          >
+            Search Parts
+          </a>
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center gap-2 bg-gray-100 text-gray-700 px-8 py-4 rounded-lg font-semibold hover:bg-gray-200 transition-colors"
+          >
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Logos -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">
+          Authorised ZF TRW Distributor
+        </h2>
+        <p class="text-gray-600">
+          Genuine parts and aftermarket solutions for all major manufacturers
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center items-center gap-12">
+        <img src="/images/logos/zf-trw.png" alt="ZF TRW" class="h-12 w-auto grayscale hover:grayscale-0 transition-all" />
+        <img src="/images/logos/capricorn.jpg" alt="Capricorn" class="h-10 w-auto grayscale hover:grayscale-0 transition-all" />
+        <img src="/images/logos/thk.png" alt="THK" class="h-10 w-auto grayscale hover:grayscale-0 transition-all" />
+        <img src="/images/logos/steering-creations.jpg" alt="Steering Creations" class="h-10 w-auto grayscale hover:grayscale-0 transition-all" />
+      </div>
+    </div>
+  </section>
+</Layout>

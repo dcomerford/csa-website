@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact?success=true"
+  status = 200
+  conditions = {Form = "contact"}
+
+[[redirects]]
+  from = "/parts-search"
+  to = "/parts-search?success=true"
+  status = 200
+  conditions = {Form = "parts-enquiry"}
+
+[build.environment]
+  NODE_VERSION = "20"

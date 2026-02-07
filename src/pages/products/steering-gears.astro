@@ -1,0 +1,82 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+
+<Layout title="Power Steering Gears" description="Complete range of remanufactured and new power steering gears for commercial trucks and buses.">
+  <PageHeader
+    title="Power Steering Gears"
+    subtitle="Remanufactured and new steering gears for all major truck and bus manufacturers"
+    breadcrumb={[
+      { name: 'Products', href: '/products' },
+      { name: 'Steering Gears', href: '/products/steering-gears' }
+    ]}
+  />
+
+  <section class="py-20">
+    <div class="container mx-auto px-4">
+      <div class="grid lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-2">
+          <p class="text-xl text-gray-600 mb-8">
+            CSA offers a comprehensive range of power steering gears including remanufactured units, new OEM gears, and exchange programs for commercial vehicles.
+          </p>
+
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Available Brands</h2>
+          <div class="grid sm:grid-cols-2 gap-4 mb-8">
+            {['TAS Steering Gears', 'Sheppard Steering', 'ZF Servocom', 'Ross Steering', 'Saginaw Steering'].map((brand) => (
+              <div class="flex items-center gap-3 bg-gray-50 p-4 rounded-lg">
+                <svg class="w-5 h-5 text-csa-red flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span class="font-medium text-gray-700">{brand}</span>
+              </div>
+            ))}
+          </div>
+
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Our Services</h2>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-csa-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Complete steering gear rebuilds and remanufacturing</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-csa-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Exchange program with warranty</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-csa-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>New OEM and aftermarket units available</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-csa-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Technical support and fitting advice</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-1">
+          <div class="bg-gray-50 rounded-xl p-8 sticky top-32">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Need Help?</h3>
+            <p class="text-gray-600 mb-6">
+              Contact our team for expert advice on steering gear selection and repairs.
+            </p>
+            <a href="/contact" class="block w-full text-center bg-csa-red text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors mb-4">
+              Get a Quote
+            </a>
+            <a href="tel:1300270370" class="block w-full text-center bg-csa-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors">
+              1300 270 370
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,205 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import partsData from '../data/parts.json';
+---
+
+<Layout title="Parts Search" description="Search for steering parts by Part ID or CSA Reference number. Find steering gears, pumps, linkage and components.">
+  <PageHeader
+    title="Parts Search"
+    subtitle="Find the steering parts you need"
+    breadcrumb={[{ name: 'Parts Search', href: '/parts-search' }]}
+  />
+
+  <!-- Parts Search Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-2xl md:text-3xl font-bold text-csa-red mb-4">CSA Parts Finder</h2>
+        <p class="text-gray-600 mb-8">
+          Please enter the Parts ID or CSA Parts Reference number. Can't find what you're looking for? Please get in <a href="/contact" class="text-csa-blue hover:underline">contact</a> with us.
+        </p>
+
+        <!-- Search Form -->
+        <div class="flex gap-4 max-w-2xl mx-auto">
+          <input
+            type="text"
+            id="parts-search-input"
+            class="flex-1 px-6 py-4 rounded-lg border border-gray-300 focus:ring-2 focus:ring-csa-blue focus:border-transparent text-lg"
+            placeholder="Search Part ID or CSA Reference No."
+          />
+          <button
+            id="parts-search-btn"
+            class="px-8 py-4 bg-csa-red text-white font-semibold rounded-lg hover:bg-red-700 transition-colors"
+          >
+            Search
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Results -->
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <div id="search-results" class="max-w-4xl mx-auto hidden">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-semibold text-gray-900">
+            Search Results <span id="results-count" class="text-gray-500 font-normal"></span>
+          </h3>
+          <button id="clear-search" class="text-sm text-csa-red hover:underline">
+            Clear search
+          </button>
+        </div>
+        <div id="results-container" class="space-y-4">
+          <!-- Results will be inserted here -->
+        </div>
+      </div>
+
+      <div id="no-results" class="max-w-2xl mx-auto text-center py-12 hidden">
+        <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">No parts found</h3>
+        <p class="text-gray-600 mb-6">
+          We couldn't find any parts matching your search. Try a different search term or contact us for assistance.
+        </p>
+        <a href="/contact" class="inline-flex items-center gap-2 text-csa-blue hover:underline font-medium">
+          Contact us for help
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parts Enquiry Form -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">Can't Find Your Part?</h2>
+          <p class="text-gray-600 mb-8">
+            Submit an enquiry and our team will help you find the right part for your vehicle.
+          </p>
+          <ContactForm variant="parts" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Contact -->
+  <section class="py-12 bg-csa-blue">
+    <div class="container mx-auto px-4 text-center">
+      <p class="text-gray-300 mb-4">Need an answer fast?</p>
+      <a
+        href="tel:1300270370"
+        class="inline-flex items-center gap-3 text-white text-3xl font-bold hover:text-gray-200 transition-colors"
+      >
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+        </svg>
+        1300 270 370
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<!-- Parts data for client-side search -->
+<script define:vars={{ partsData }}>
+  const parts = partsData;
+
+  const searchInput = document.getElementById('parts-search-input');
+  const searchBtn = document.getElementById('parts-search-btn');
+  const resultsSection = document.getElementById('search-results');
+  const noResults = document.getElementById('no-results');
+  const resultsContainer = document.getElementById('results-container');
+  const resultsCount = document.getElementById('results-count');
+  const clearBtn = document.getElementById('clear-search');
+
+  function searchParts(query) {
+    if (!query.trim()) {
+      resultsSection.classList.add('hidden');
+      noResults.classList.add('hidden');
+      return;
+    }
+
+    const searchTerm = query.toLowerCase();
+    const results = parts.filter(part =>
+      part.id.toLowerCase().includes(searchTerm) ||
+      part.name.toLowerCase().includes(searchTerm) ||
+      part.description.toLowerCase().includes(searchTerm) ||
+      part.category.toLowerCase().includes(searchTerm) ||
+      part.brand.toLowerCase().includes(searchTerm) ||
+      part.applications.some(app => app.toLowerCase().includes(searchTerm))
+    );
+
+    if (results.length > 0) {
+      resultsSection.classList.remove('hidden');
+      noResults.classList.add('hidden');
+      resultsCount.textContent = `(${results.length} found)`;
+
+      resultsContainer.innerHTML = results.map(part => `
+        <div class="bg-white rounded-xl p-6 border border-gray-100 hover:shadow-md transition-shadow">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="px-3 py-1 bg-csa-blue/10 text-csa-blue text-sm font-medium rounded-full">
+                  ${part.id}
+                </span>
+                <span class="px-3 py-1 bg-gray-100 text-gray-600 text-sm rounded-full">
+                  ${part.category}
+                </span>
+              </div>
+              <h4 class="text-lg font-semibold text-gray-900 mb-2">${part.name}</h4>
+              <p class="text-gray-600 mb-3">${part.description}</p>
+              <div class="flex flex-wrap gap-2">
+                ${part.applications.map(app => `
+                  <span class="px-2 py-1 bg-gray-50 text-gray-500 text-xs rounded">
+                    ${app}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+            <div class="flex flex-col gap-2 md:text-right">
+              <span class="text-sm text-gray-500">Brand: <strong>${part.brand}</strong></span>
+              <a href="/contact?part=${encodeURIComponent(part.id)}"
+                 class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-csa-red text-white text-sm font-medium rounded-lg hover:bg-red-700 transition-colors">
+                Enquire
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    } else {
+      resultsSection.classList.add('hidden');
+      noResults.classList.remove('hidden');
+    }
+  }
+
+  searchBtn.addEventListener('click', () => searchParts(searchInput.value));
+  searchInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') searchParts(searchInput.value);
+  });
+
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    resultsSection.classList.add('hidden');
+    noResults.classList.add('hidden');
+    // Clear URL parameter
+    window.history.replaceState({}, '', window.location.pathname);
+  });
+
+  // Check for query parameter on page load
+  const urlParams = new URLSearchParams(window.location.search);
+  const queryParam = urlParams.get('q');
+  if (queryParam) {
+    searchInput.value = queryParam;
+    searchParts(queryParam);
+  }
+</script>

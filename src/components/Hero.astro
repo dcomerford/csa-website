@@ -1,0 +1,91 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  showCta?: boolean;
+  showSearch?: boolean;
+}
+
+const { title, subtitle, showCta = true, showSearch = false } = Astro.props;
+---
+
+<section class="relative text-white overflow-hidden min-h-[600px] flex items-center">
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img
+      src="/images/hero/csa-hero.jpg"
+      alt=""
+      class="w-full h-full object-cover"
+    />
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
+  </div>
+
+  <div class="container mx-auto px-4 py-24 md:py-32 relative z-10">
+    <div class="max-w-2xl">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight italic">
+        {title}
+      </h1>
+      {subtitle && (
+        <p class="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed">
+          {subtitle}
+        </p>
+      )}
+
+      {showSearch && (
+        <div class="mb-8">
+          <h2 class="text-xl font-bold mb-4 italic">FIND THE PART YOU NEED</h2>
+          <form id="hero-search-form" class="flex gap-2 max-w-lg">
+            <input
+              type="text"
+              id="hero-search-input"
+              class="flex-1 px-5 py-4 rounded-lg border-0 text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-csa-red"
+              placeholder="Search Part ID or CSA Reference No."
+            />
+            <button
+              type="submit"
+              class="px-6 py-4 bg-csa-red text-white font-semibold rounded-lg hover:bg-red-700 transition-colors"
+            >
+              Search
+            </button>
+          </form>
+        </div>
+      )}
+
+      {showCta && !showSearch && (
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center gap-2 bg-csa-red text-white px-8 py-4 rounded-lg font-semibold hover:bg-red-700 transition-colors"
+          >
+            Get a Quote
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+          <a
+            href="/products"
+            class="inline-flex items-center justify-center gap-2 bg-white/10 text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/20 transition-colors backdrop-blur"
+          >
+            View Products
+          </a>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+{showSearch && (
+  <script>
+    const form = document.getElementById('hero-search-form');
+    const input = document.getElementById('hero-search-input') as HTMLInputElement;
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = input?.value.trim();
+      if (query) {
+        window.location.href = `/parts-search?q=${encodeURIComponent(query)}`;
+      }
+    });
+  </script>
+)}
